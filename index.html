@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIRUS AURA OFFICIAL WEB</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+:root{
+  --bg:#000;
+  --text:#ff0000;
+  --btn:#ff0000;
+  --card:#0a0a0a;
+}
+.light{
+  --bg:#e8ffe8;
+  --text:#000000;
+  --btn:#98e7ff;
+  --card:#ffffff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Share Tech Mono', monospace}
+body{
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  transition:0.3s;
+}
+
+#bgvideo{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  z-index:-2;
+  filter:brightness(0.4) contrast(1.2);
+}
+.overlay{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.5);
+  z-index:-1;
+}
+.light .overlay{background:rgba(232,255,232,0.7)}
+
+.container{
+  padding:20px;
+  max-width:500px;
+  margin:auto;
+  position:relative;
+  z-index:1;
+}
+
+h1{
+  text-align:center;
+  font-size:1.4rem;
+  margin-top:15px;
+  text-shadow:0 0 10px var(--text);
+  animation:glitch 2s infinite;
+}
+.br3{line-height:3}
+.br2{line-height:2}
+.welcome{
+  text-align:center;
+  font-size:0.9rem;
+  opacity:0.8;
+  margin-bottom:20px;
+}
+
+.logo{
+  width:120px;height:120px;
+  margin:20px auto;
+  border-radius:50%;
+  border:2px solid var(--text);
+  box-shadow:0 0 20px var(--text);
+  overflow:hidden;
+}
+.logo img{width:100%;height:100%;object-fit:cover}
+
+.btn{
+  display:block;
+  width:100%;
+  padding:14px;
+  margin:12px 0;
+  background:transparent;
+  border:2px solid var(--btn);
+  color:var(--text);
+  font-size:1rem;
+  text-align:center;
+  cursor:pointer;
+  transition:0.2s;
+  text-decoration:none;
+  backdrop-filter:blur(5px);
+}
+.btn:hover{
+  background:var(--btn);
+  color:var(--bg);
+  box-shadow:0 0 15px var(--text);
+}
+
+.telegram-logo{
+  width:50px;margin:20px auto 10px;
+  filter:grayscale(1) brightness(0);
+}
+
+.videos{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:25px;
+}
+.video-thumb{
+  position:relative;
+  aspect-ratio:16/9;
+  border:1px solid var(--text);
+  overflow:hidden;
+  cursor:pointer;
+  transition:0.3s;
+  backdrop-filter:blur(3px);
+}
+.video-thumb:hover{
+  border-color:#fff;
+  box-shadow:0 0 25px var(--text);
+  transform:scale(1.03);
+}
+.video-thumb img{width:100%;height:100%;object-fit:cover}
+.video-thumb::after{
+  content:'▶';
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-size:2rem;
+  color:#fff;
+  text-shadow:0 0 10px #000;
+}
+
+.settings{
+  position:fixed;
+  top:15px;right:15px;
+  font-size:1.5rem;
+  cursor:pointer;
+  z-index:10;
+}
+
+.panel{
+  position:fixed;
+  top:0;right:-100%;
+  width:80%;max-width:300px;
+  height:100%;
+  background:var(--card);
+  border-left:2px solid var(--text);
+  padding:20px;
+  transition:0.3s;
+  z-index:11;
+  overflow-y:auto;
+}
+.panel.active{right:0}
+.close{float:right;cursor:pointer;font-size:1.3rem}
+
+input{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  background:transparent;
+  border:1px solid var(--text);
+  color:var(--text);
+}
+
+.toggle{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:20px 0;
+}
+.switch{
+  width:60px;height:30px;
+  background:#333;
+  border-radius:30px;
+  position:relative;
+  cursor:pointer;
+}
+.switch::after{
+  content:'';
+  width:26px;height:26px;
+  background:var(--text);
+  border-radius:50%;
+  position:absolute;
+  top:2px;left:2px;
+  transition:0.3s;
+}
+.switch.dark::after{left:32px}
+
+#servicePage{
+  padding:20px;
+  max-width:500px;
+  margin:auto;
+  position:relative;
+  z-index:1;
+}
+
+.path-title{
+  text-align:center;
+  color:var(--text);
+  margin-top:20px;
+  font-size:1rem;
+  text-shadow:0 0 8px var(--text);
+}
+
+@keyframes glitch{
+ 0%,100%{text-shadow:0 0 10px var(--text)}
+ 50%{text-shadow:2px 0 red,-2px 0 blue}
+}
+</style>
+</head>
+<body>
+
+<video autoplay muted loop playsinline id="bgvideo">
+  <source src="bgvideo.mp4" type="video/mp4">
+</video>
+<div class="overlay"></div>
+
+<div class="settings" onclick="togglePanel()">⚙️</div>
+
+<div class="panel" id="panel">
+  <span class="close" onclick="togglePanel()">✕</span>
+  <h2>Settings</h2>
+
+  <h3>1. Login</h3>
+  <input type="text" placeholder="Username" id="user">
+  <input type="password" placeholder="Password" id="pass">
+  <button class="btn" onclick="login()">Login</button>
+
+  <h3>2. Theme</h3>
+  <div class="toggle">
+    <span>Dark/Light</span>
+    <div class="switch" id="themeSwitch" onclick="toggleTheme()"></div>
+  </div>
+</div>
+
+<div class="container" id="mainPage">
+  <h1>VIRUS AURA OFFICIAL WEB👻</h1>
+  <div class="br3"></div>
+  <div class="welcome">welcome back virus aura official website</div>
+
+  <div class="logo">
+    <img src="ytlogo.jpg" alt="logo">
+  </div>
+
+  <a href="https://youtube.com/@virus_aura" target="_blank" class="btn">open yt channel</a>
+  <a href="https://t.me/virus_Aura" target="_blank" class="btn">Telegram channel</a>
+
+  <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" class="telegram-logo">
+  <a href="https://t.me/VHT_aura" target="_blank" class="btn">owner contact</a>
+
+  <div class="br2"></div>
+  <h3 style="text-align:center;margin-top:30px;text-shadow:0 0 8px var(--text)">VIRUS HACK TAME SERVICE</h3>
+  <div class="br2"></div>
+  <button class="btn" onclick="showService()">Open Tool</button>
+
+  <!-- Added WhatsApp Sender Section -->
+  <div class="path-title"><h3>WhatsApp Spamp</h3></div>
+  <button class="btn" onclick="openWhatsAppSender()">Open Spamp</button>
+
+  <div class="videos" id="videoGrid"></div>
+</div>
+
+<div id="servicePage" style="display:none">
+  <button class="btn" onclick="hideService()" style="margin-top:20px">← Back to Main</button>
+  <h2 style="text-align:center;margin:20px 0;text-shadow:0 0 10px var(--text)">VHT HACK TOOL</h2>
+  <div class="videos">
+    <div class="video-thumb"><img src="s1.jpg"></div>
+    <a href="https://www.mediafire.com/file/89idrig7osjzzh0/vht_s_sender.apk"target=_blank class="btn">Spamp Sender</a>
+    <div class="video-thumb"><img src="s3.jpg"></div>
+    <div class="video-thumb"><img src="s4.jpg"></div>
+  </div>
+</div>
+
+<script>
+// Videos
+const videos = ["9GE3brCEQkQ","mtDykBbuwW0","-_oXwyNv8io","l7mFzJ4MHfA"];
+const grid = document.getElementById('videoGrid');
+videos.forEach(id=>{
+  const div = document.createElement('div');
+  div.className='video-thumb';
+  div.innerHTML = '<img src="https://img.youtube.com/vi/' + id + '/mqdefault.jpg">';
+  div.onclick = function(){ window.open('https://youtu.be/' + id,'_blank'); };
+  grid.appendChild(div);
+});
+
+// Panel toggle
+function togglePanel(){
+  document.getElementById('panel').classList.toggle('active');
+}
+
+// Login
+function login(){
+  const u=document.getElementById('user').value;
+  const p=document.getElementById('pass').value;
+  if(u&&p) alert('Login Success: '+u);
+  else alert('Enter details');
+}
+
+// Theme
+function toggleTheme(){
+  document.body.classList.toggle('light');
+  document.getElementById('themeSwitch').classList.toggle('dark');
+}
+
+// Service Page
+function showService(){
+  document.getElementById('mainPage').style.display = 'none';
+  document.getElementById('servicePage').style.display = 'block';
+}
+
+function hideService(){
+  document.getElementById('servicePage').style.display = 'none';
+  document.getElementById('mainPage').style.display = 'block';
+}
+
+// Open WhatsApp Sender in new window
+function openWhatsAppSender(){
+  var html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>WhatsApp spamp Sender v2.0</title><style>body{font-family:monospace;background:#000;color:#ff0000;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;} .container{background:rgba(20,0,0,0.8);padding:30px;border:1px solid #ff0000;width:100%;max-width:450px;} h2{text-align:center;color:#ff0000;text-shadow:0 0 10px #ff0000;} label{display:block;margin:15px 0 5px;color:#ff0000;} input,textarea{width:100%;padding:12px;border:1px solid #ff0000;background:#000;color:#ff0000;margin-bottom:10px;} button{width:100%;padding:14px;background:transparent;border:2px solid #ff0000;color:#ff0000;cursor:pointer;} button:hover{background:#ff0000;color:#000;} .note{font-size:11px;color:#8f0000;text-align:center;margin-top:15px;}</style></head><body><div class="container"><h2>[ WHATSAPP SPAMP SENDER ]</h2><label>Target Number</label><input type="tel" id="num" placeholder="94771234567"><label>Message</label><textarea id="msg" placeholder="Type spamp code..."></textarea><button onclick="openChat()">Open Chat</button><p class="note">⚠️ Criate By Virus Aura Gang Admin.</p></div><script>function openChat(){var n=document.getElementById("num").value.replace(/[^0-9]/g,"");var m=encodeURIComponent(document.getElementById("msg").value);if(!n||!m){alert("Fill fields");return;}window.open("https://wa.me/"+n+"?text="+m,"_blank");}<'+'/script></body></html>';
+  
+  var win = window.open('', '_blank', 'width=500,height=600');
+  win.document.write(html);
+  win.document.close();
+}
+
+// Load theme
+window.onload=function(){
+  if(localStorage.getItem('theme')==='light'){
+    document.body.classList.add('light');
+    document.getElementById('themeSwitch').classList.add('dark');
+  }
+}
+</script>
+</body>
+</html>
